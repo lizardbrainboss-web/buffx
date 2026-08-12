@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUFF X CUSTOMIZATION — Wraps, Tint, PPF &amp; Custom Builds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b0d;
+    --panel: #15171b;
+    --panel-2: #1c1f24;
+    --line: #2a2d33;
+    --text: #edeef0;
+    --muted: #9aa0a6;
+    --accent: #3aa0ff;
+    --accent-soft: rgba(58,160,255,0.14);
+    --gold: #e8b84b;
+    --radius: 2px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:600;
+    line-height:1.05;
+  }
+  .mono{ font-family:'JetBrains Mono',monospace; letter-spacing:0.03em; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  /* subtle diagonal-brushed texture on dark panels */
+  .brushed{
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 5px);
+  }
+
+  ::selection{ background:var(--accent); color:#0a0b0d; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,11,13,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{ display:flex; flex-direction:column; line-height:1; }
+  .logo .mark{ font-size:22px; font-weight:700; letter-spacing:0.03em; }
+  .logo .mark span{ color:var(--accent); }
+  .logo .sub{ font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.25em; color:var(--muted); margin-top:4px; }
+  .nav-links{ display:flex; gap:36px; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:500; }
+  .nav-links a{ color:var(--muted); transition:color 0.2s; position:relative; }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--text); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.05em; font-size:13px; font-weight:600;
+    border:1px solid var(--accent);
+    background:var(--accent); color:#0a0b0d;
+    cursor:pointer; transition:transform 0.15s ease, background 0.2s, color 0.2s;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn.ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+  .btn.ghost:hover{ border-color:var(--accent); color:var(--accent); }
+  .nav-cta{ display:flex; align-items:center; gap:16px; }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .burger span{ width:24px; height:2px; background:var(--text); display:block; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:170px 0 90px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+    min-height:92vh;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.3em; color:var(--accent);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px; text-transform:uppercase;
+  }
+  .eyebrow::before{ content:''; width:28px; height:1px; background:var(--accent); }
+  .hero h1{ font-size:clamp(44px, 6.4vw, 84px); }
+  .hero h1 .outline{
+    -webkit-text-stroke:1px var(--text); color:transparent;
+  }
+  .hero p.lead{ color:var(--muted); font-size:17px; max-width:480px; margin:26px 0 36px; }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .stat-row{ display:flex; gap:40px; margin-top:64px; flex-wrap:wrap; }
+  .stat-row .stat b{ display:block; font-family:'Oswald',sans-serif; font-size:30px; color:var(--accent); }
+  .stat-row .stat span{ font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+
+  /* --- hero visual: interactive wrap-color car card --- */
+  .hero-visual{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:36px 28px 28px;
+    position:relative;
+  }
+  .hero-visual::before{
+    content:'01 / FINISH PREVIEW';
+    position:absolute; top:14px; left:28px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted);
+  }
+  .car-stage{
+    height:220px; display:flex; align-items:center; justify-content:center;
+    margin:26px 0 20px;
+  }
+  #carSVG path.body{ fill:var(--accent); transition:fill 0.35s ease; }
+  #carSVG path.glass{ fill:#3b4048; }
+  #carSVG path.detail{ fill:#0a0b0d; opacity:0.35; }
+  #carSVG circle.wheel{ fill:#0a0b0d; }
+  #carSVG circle.hub{ fill:#5a5f66; }
+
+  .swatches{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .swatch{
+    width:30px; height:30px; border-radius:50%; cursor:pointer;
+    border:2px solid transparent; transition:transform 0.15s, border-color 0.15s;
+  }
+  .swatch:hover{ transform:scale(1.12); }
+  .swatch.active{ border-color:var(--text); }
+  .swatch-label{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-left:6px; }
+  .finish-name{ font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:15px; margin-top:16px; letter-spacing:0.03em; }
+  .finish-name span{ color:var(--accent); }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(30px,4vw,44px); }
+  .section-head p{ color:var(--muted); margin-top:16px; font-size:16px; }
+
+  section.pad{ padding:110px 0; }
+  section.pad + section.pad{ border-top:1px solid var(--line); }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--bg); padding:36px 30px; transition:background 0.2s;
+    display:flex; flex-direction:column; gap:18px; min-height:230px;
+  }
+  .service-card:hover{ background:var(--panel); }
+  .service-card .num{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); }
+  .service-card h3{ font-size:19px; }
+  .service-card p{ color:var(--muted); font-size:14px; }
+  .icon{ width:34px; height:34px; }
+  .icon path, .icon circle, .icon rect, .icon line{ stroke:var(--accent); stroke-width:1.6; fill:none; }
+
+  /* ---------- PROCESS ---------- */
+  .process{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .process-step{ border-top:2px solid var(--accent); padding-top:20px; }
+  .process-step .step-num{ font-family:'Oswald',sans-serif; font-size:44px; color:var(--panel-2); -webkit-text-stroke:1px var(--line); }
+  .process-step h3{ font-size:17px; margin:10px 0 10px; }
+  .process-step p{ color:var(--muted); font-size:14px; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:10px;
+  }
+  .gtile{
+    position:relative; overflow:hidden; border:1px solid var(--line);
+    display:flex; align-items:flex-end; padding:14px;
+  }
+  .gtile span{ font-family:'JetBrains Mono',monospace; font-size:11px; color:#fff; letter-spacing:0.08em; text-transform:uppercase; position:relative; z-index:2; }
+  .gtile::before{ content:''; position:absolute; inset:0; background:var(--accent); opacity:0.16; mix-blend-mode:hue; }
+  .gtile::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8)); }
+  .gtile.g1{ grid-column:span 2; grid-row:span 2; }
+
+  /* ---------- FINANCING BANNER ---------- */
+  .financing{
+    background:var(--accent); color:#0a0b0d;
+    padding:70px 0;
+  }
+  .financing .wrap{ display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+  .financing h2{ font-size:clamp(28px,4vw,40px); }
+  .financing p{ margin-top:10px; font-size:15px; max-width:420px; }
+  .financing .btn{ background:#0a0b0d; border-color:#0a0b0d; color:var(--accent); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .testi{ background:var(--bg); padding:34px; }
+  .testi .stars{ color:var(--accent); font-size:14px; letter-spacing:2px; margin-bottom:16px; }
+  .testi p{ color:var(--text); font-size:15px; margin-bottom:20px; }
+  .testi .who{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+
+  /* ---------- CONTACT ---------- */
+  .info-row{ padding:22px 0; border-bottom:1px solid var(--line); }
+  .info-row:first-child{ padding-top:0; }
+  .info-row .label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; margin-bottom:8px; }
+  .info-row .val{ font-size:17px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top:1px solid var(--line); padding:34px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer .fine{ color:var(--muted); font-size:12px; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero{ grid-template-columns:1fr; padding-top:150px; }
+    .services-grid, .testi-grid{ grid-template-columns:repeat(2,1fr); }
+    .process{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .gtile.g1{ grid-column:span 2; grid-row:span 1; }
+  }
+  @media (max-width:680px){
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+    .nav-cta .btn.ghost{ display:none; }
+    .services-grid, .testi-grid, .process{ grid-template-columns:1fr; }
+    .stat-row{ gap:28px; }
+    .financing .wrap{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <span class="mark">BUFF <span>X</span></span>
+      <span class="sub">CUSTOMIZATION</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#financing">Financing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:+13134730857" class="btn ghost">(313) 473‑0857</a>
+      <a href="#contact" class="btn">Book a Build</a>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display==='flex'?'none':'flex'; document.querySelector('.nav-links').style.cssText+='flex-direction:column;position:fixed;top:76px;left:0;right:0;background:#0a0b0d;padding:24px 32px;border-bottom:1px solid #2a2d33;gap:20px;'">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy reveal in">
+      <div class="eyebrow">Dearborn Heights · Est. Detail Shop</div>
+      <h1>YOUR CAR.<br>YOUR <span class="outline">RULES.</span></h1>
+      <p class="lead">Window tint, vinyl wraps, paint protection film, ceramic coating, starlight headliners, and full custom builds — done by a crew that treats every car like it's going on the block.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Get a Free Quote</a>
+        <a href="#services" class="btn ghost">See Services</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>1,200+</b><span>Vehicles Wrapped</span></div>
+        <div class="stat"><b>5.0★</b><span>Average Rating</span></div>
+        <div class="stat"><b>0%</b><span>APR Financing*</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="car-stage">
+        <svg id="carSVG" viewBox="0 0 400 180" width="340" height="160">
+          <path class="detail" d="M40 150 L360 150 L360 158 L40 158 Z"/>
+          <path class="body" d="M20 128 C20 108 45 100 70 96 L110 70 C122 60 140 54 165 54 L250 54 C272 54 288 62 300 76 L320 96 C345 98 372 104 378 118 C382 126 378 138 366 140 L34 140 C24 140 20 136 20 128 Z"/>
+          <path class="glass" d="M128 92 L150 68 C158 62 170 58 182 58 L182 92 Z"/>
+          <path class="glass" d="M190 58 L246 58 C262 58 274 64 284 78 L292 92 L190 92 Z"/>
+          <path class="detail" d="M20 122 L378 122 L378 128 L20 128 Z"/>
+          <circle class="wheel" cx="96" cy="140" r="24"/>
+          <circle class="hub" cx="96" cy="140" r="10"/>
+          <circle class="wheel" cx="300" cy="140" r="24"/>
+          <circle class="hub" cx="300" cy="140" r="10"/>
+        </svg>
+      </div>
+      <div class="swatches" role="group" aria-label="Wrap color">
+        <span class="swatch active" style="background:#3aa0ff" data-color="#3aa0ff" data-name="Cobalt Satin"></span>
+        <span class="swatch-label">Cobalt Satin — house finish</span>
+      </div>
+      <div class="finish-name">Now Previewing: <span id="finishLabel">Cobalt Satin</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="pad">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What We Do</div>
+        <h2>Six ways to make it yours</h2>
+        <p>From daily-driver protection to full show-car transformations — every service is done in-house, by the same crew, start to finish.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="num">01</div>
+          <svg class="icon" viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="1"/><line x1="16" y1="6" x2="16" y2="26"/></svg>
+          <h3>Window Tint</h3>
+          <p>Precision-cut ceramic and carbon film for heat rejection, UV protection, and a blacked-out look that won't bubble or fade.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="num">02</div>
+          <svg class="icon" viewBox="0 0 32 32"><path d="M4 22 C10 10 22 10 28 22" /><circle cx="16" cy="22" r="3"/></svg>
+          <h3>Vinyl Wraps</h3>
+          <p>Full color-change, chrome delete, and partial accent wraps in gloss, satin, matte, or color-shift — designed and installed in-house.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="num">03</div>
+          <svg class="icon" viewBox="0 0 32 32"><path d="M16 4 L27 8 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V8 Z"/></svg>
+          <h3>Paint Protection Film</h3>
+          <p>Self-healing PPF on high-impact panels or the full body — invisible armor against rock chips, road debris, and scratches.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="num">04</div>
+          <svg class="icon" viewBox="0 0 32 32"><path d="M16 5 C20 12 24 16 24 20 A8 8 0 1 1 8 20 C8 16 12 12 16 5 Z"/></svg>
+          <h3>Ceramic Coating</h3>
+          <p>Multi-year hydrophobic coating that locks in gloss, resists swirls, and cuts your wash-and-wax time down to almost nothing.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="num">05</div>
+          <svg class="icon" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="1"/><circle cx="10" cy="10" r="0.8" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="0.8" fill="currentColor" stroke="none"/><circle cx="22" cy="11" r="0.8" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/><circle cx="20" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>
+          <h3>Starlight Headliners</h3>
+          <p>Hand-set fiber-optic ceilings with custom star patterns, dimmer control, and optional shooting-star sequencing.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="num">06</div>
+          <svg class="icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="2.5"/><line x1="16" y1="5" x2="16" y2="9"/><line x1="16" y1="23" x2="16" y2="27"/><line x1="5" y1="16" x2="9" y2="16"/><line x1="23" y1="16" x2="27" y2="16"/></svg>
+          <h3>Custom Builds &amp; Wheels</h3>
+          <p>Wheel and suspension upgrades, powder coating, and full custom builds planned around how you actually want to drive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="pad brushed">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2>Four steps from idea to install</h2>
+      </div>
+      <div class="process">
+        <div class="process-step reveal">
+          <div class="step-num mono">01</div>
+          <h3>Consult</h3>
+          <p>Walk in or send photos — we talk finish, budget, and timeline, no pressure and no upsell script.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num mono">02</div>
+          <h3>Design &amp; Quote</h3>
+          <p>We mock up color, coverage, and pattern, lock the price, and schedule your bay time.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num mono">03</div>
+          <h3>Install</h3>
+          <p>Climate-controlled bays, trained installers, and quality checks at every panel before it leaves the shop.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num mono">04</div>
+          <h3>Drive</h3>
+          <p>Walkaround inspection, care instructions, and a warranty that actually backs the work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="pad">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Recent Work</div>
+        <h2>Straight out of the bay</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gtile g1 reveal" style="background-image:url('https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?w=1200&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>Full Wrap — Cobalt Satin</span></div>
+        <div class="gtile reveal" style="background-image:url('https://images.unsplash.com/photo-1602033960165-9cea185953eb?w=800&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>Chrome Delete</span></div>
+        <div class="gtile reveal" style="background-image:url('https://images.unsplash.com/photo-1632823639409-ce060d5a54cc?w=800&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>PPF — Full Front</span></div>
+        <div class="gtile reveal" style="background-image:url('https://images.unsplash.com/photo-1618390663742-79576b70fbaa?w=800&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>Satin Color Change</span></div>
+        <div class="gtile reveal" style="background:linear-gradient(135deg,#111214,#000)"><span>Starlight Headliner</span></div>
+        <div class="gtile reveal" style="background-image:url('https://images.unsplash.com/photo-1666846865636-264959b2b7fa?w=800&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>Custom Wheels</span></div>
+        <div class="gtile reveal" style="background-image:url('https://images.unsplash.com/photo-1580618257052-e46e05e528d7?w=800&auto=format&fit=crop&q=70');background-size:cover;background-position:center"><span>Showroom Finish</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCING -->
+  <section id="financing" class="financing reveal">
+    <div class="wrap">
+      <div>
+        <h2>Financing available.<br>Drive it now, pay it out.</h2>
+        <p>Flexible plans for wraps, tint, PPF, and full builds — approvals in minutes, most credit types considered.</p>
+      </div>
+      <a href="#contact" class="btn">Check Your Rate</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="pad">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">From the Shop Floor</div>
+        <h2>What customers say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Full wrap on my Charger came out cleaner than I imagined. Zero bubbles, zero lifting edges, six months later."</p>
+          <div class="who">— R. Malone, Dodge Charger Scat Pack</div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Tint was done same day and they walked me through the ceramic coating maintenance before I even asked."</p>
+          <div class="who">— J. Ahmed, Tesla Model 3</div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"The starlight headliner is exactly what I pictured. Financing made the whole build actually doable."</p>
+          <div class="who">— T. Brooks, Cadillac CT5</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="pad brushed">
+    <div class="wrap">
+      <div class="reveal" style="max-width:520px;">
+        <div class="eyebrow">Visit The Shop</div>
+        <h2 style="font-size:32px; margin-bottom:26px;">Let's talk about your build</h2>
+
+        <div class="info-row" style="border-bottom:none;">
+          <div class="label">Phone</div>
+          <div class="val">(313) 473‑0857</div>
+        </div>
+
+        <a href="tel:+13134730857" class="btn" style="margin-top:20px;">Call the Shop</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fine">© 2026 Buff X Customization. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  function setFinish(el){
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    const color = el.dataset.color;
+    document.documentElement.style.setProperty('--accent', color);
+    document.getElementById('finishLabel').textContent = el.dataset.name;
+  }
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
